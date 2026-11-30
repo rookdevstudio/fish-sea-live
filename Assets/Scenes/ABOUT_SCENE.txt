@@ -1,0 +1,4 @@
+When opened in Unity 6, Assets/Editor/FishSeaSceneBuilder.cs automatically creates FishSeaLive.unity here.
+If this doesn't occur after import finishes, select top menu:
+  FISH SEA LIVE > 1 - Build or Rebuild Game Scene
+Then open Assets/Scenes/FishSeaLive.unity and press Play.
