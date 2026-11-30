@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fish Sea Live · Host</title>
+  <link rel="stylesheet" href="/host.css">
+  <script src="/host.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="brand"><span class="crest" aria-hidden="true">≈</span><h1>Fish Sea Live</h1></div>
+      <div class="connections" aria-label="Connections">
+        <span id="gameStatus" class="status">Game offline</span>
+        <span id="chatStatus" class="status">Chat offline</span>
+      </div>
+    </header>
+    <p class="notice" id="notice" role="status">Open Fish Sea Live to connect.</p>
+    <section class="counters" aria-label="Tank population">
+      <div><span>Starter fish</span><strong id="starters">–</strong></div>
+      <div><span>Viewer fish</span><strong id="count">–</strong></div>
+      <div><span>Kingfishers</span><strong id="birds">–</strong></div>
+    </section>
+    <section class="card chat-card" aria-labelledby="chat-heading">
+      <div>
+        <h2 id="chat-heading">YouTube live chat</h2>
+        <p class="chat-detail" id="chatDetail">Waiting for the bridge.</p>
+        <p class="chat-detail" id="latestChat" hidden></p>
+      </div>
+      <dl class="chat-counts">
+        <div><dt>Received</dt><dd id="liveReceived">–</dd></div>
+        <div><dt>Applied to game</dt><dd id="liveApplied">–</dd></div>
+      </dl>
+      <button id="reconnect" type="button" class="subtle" disabled>Reconnect chat</button>
+    </section>
+    <div class="columns">
+      <section class="card" aria-labelledby="controls-heading">
+        <div class="title"><h2 id="controls-heading">Stream controls</h2><button id="pause" type="button" disabled>Pause</button></div>
+        <fieldset disabled id="viewFields" class="view-controls">
+          <legend>Game view</legend>
+          <div class="view-range">
+            <label for="fishSizePercent">Fish size</label>
+            <output id="fishSizePercentValue" for="fishSizePercent">100%</output>
+            <input id="fishSizePercent" type="range" min="50" max="180" value="100" step="5">
+          </div>
+          <div class="view-range">
+            <label for="cameraZoomPercent">Camera zoom</label>
+            <output id="cameraZoomPercentValue" for="cameraZoomPercent">100%</output>
+            <input id="cameraZoomPercent" type="range" min="60" max="180" value="100" step="5">
+          </div>
+          <button id="resetView" type="button" class="subtle">Reset view</button>
+        </fieldset>
+        <fieldset disabled id="toggles">
+          <label class="switch"><input type="checkbox" data-command="chat" data-field="chatEnabled"><span>Accept live chat</span></label>
+          <label class="switch"><input type="checkbox" data-command="fights" data-field="fightsEnabled"><span>Allow chat fights</span></label>
+          <label class="switch"><input type="checkbox" data-command="idleHunts" data-field="idleHuntsEnabled"><span>Kingfisher hunts idle viewers</span></label>
+          <label class="switch"><input type="checkbox" data-command="music" data-field="musicMuted"><span>Mute ocean audio</span></label>
+          <label class="switch"><input type="checkbox" data-command="effects" data-field="effectsMuted"><span>Mute sound effects</span></label>
+        </fieldset>
+        <form id="settings">
+          <fieldset disabled id="settingsFields" class="numbers">
+            <label>Starter population<input type="number" id="starterLimit" min="0" max="30" required></label>
+            <label>Idle timeout (s)<input type="number" id="idleSeconds" min="30" max="3600" required></label>
+            <label>Fight cooldown (s)<input type="number" id="fightCooldown" min="0" max="120" required></label>
+            <button type="submit">Apply settings</button>
+          </fieldset>
+        </form>
+        <button id="reset" type="button" class="subtle danger" disabled>Reset tank</button>
+      </section>
+      <section class="card" aria-labelledby="fish-heading">
+        <div class="title"><h2 id="fish-heading">Viewer fish</h2><input id="filter" type="search" placeholder="Search viewers" aria-label="Search viewers"></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Viewer</th><th>Level</th><th>HP</th><th>Comments</th><th>Wins</th><th>Actions</th></tr></thead>
+            <tbody id="fishRows"></tbody>
+          </table>
+          <p class="empty" id="empty">Waiting for the game.</p>
+        </div>
+        <h3>Test a chat message</h3>
+        <form id="demo">
+          <fieldset class="test" id="demoFields" disabled>
+            <label>Viewer name<input id="demoName" maxlength="24" value="Reef Tester" required></label>
+            <label>Message<input id="demoMessage" maxlength="140" value="hello" required></label>
+            <button type="submit">Send test</button>
+          </fieldset>
+        </form>
+      </section>
+    </div>
+  </main>
+  <dialog id="resetDialog">
+    <form method="dialog">
+      <h2>Reset this tank?</h2>
+      <p>Current fish and fights will clear. Saved viewer levels and wins stay available when viewers return.</p>
+      <div class="dialog-actions"><button value="cancel" class="subtle">Cancel</button><button value="reset">Reset tank</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
