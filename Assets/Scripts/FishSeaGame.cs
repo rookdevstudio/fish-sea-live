@@ -31,6 +31,21 @@ namespace FishSeaLive
     /// </summary>
     public partial class FishSeaGame : MonoBehaviour
     {
+        private GUIStyle studioWatermark;
+
+        private void OnGUI()
+        {
+            if (Event.current.type != EventType.Repaint) return;
+            if (studioWatermark == null)
+                studioWatermark = new GUIStyle(GUI.skin.label) {
+                    alignment = TextAnchor.MiddleRight, fontStyle = FontStyle.Bold,
+                    normal = { textColor = new Color(.87f,.97f,1f,.85f) }
+                };
+            studioWatermark.fontSize = Mathf.Clamp(Screen.height/54,13,26);
+            GUI.Label(new Rect(Screen.width-230,Screen.height-42,214,30),
+                "Created by rookdevstudio",studioWatermark);
+        }
+
         public static FishSeaGame Instance { get; private set; }
         [Header("User-provided model assets")]
         public GameObject[] fishModels;
@@ -569,4 +584,5 @@ namespace FishSeaLive
         }
     }
 }
+
 
