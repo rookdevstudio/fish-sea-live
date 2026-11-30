@@ -1,16 +1,27 @@
 # Fish Sea Live
 
-Fish Sea Live is a Unity aquarium game for livestreams. YouTube comments can add and feed viewer fish through a local Streamer.bot bridge. A separate browser host panel controls fish size, camera zoom, audio, and tank actions.
+**Created by [rookdevstudio](https://github.com/rookdevstudio)**
 
-## Run from source
+A Unity livestream aquarium game with a separate browser host panel and YouTube chat integration through Streamer.bot.
 
-1. Open this folder in Unity Hub with **Unity 6000.6.7f1**.
-2. Open `Assets/Scenes/FishSeaLive.unity` and enter Play Mode. For a Windows player, select **FISH SEA LIVE → 2 - Build Windows Player**.
-3. On Windows with Node.js 22 or later, run `OPEN_HOST_PANEL.bat`. The panel opens at [127.0.0.1:8778/host](http://127.0.0.1:8778/host).
-4. Use **Send test** in the panel to spawn a fish. To receive YouTube chat, configure the local Streamer.bot YouTube broadcaster and WebSocket server as described in the [technical overview](Docs/TECHNICAL_OVERVIEW.md).
+![Fish Sea Live aquarium and browser host controls, illustrated reference](Docs/fish-sea-live-reference.png)
 
-The public project uses the built-in fallback models where optional art is absent. You can assign your own licensed models to the scene's game component in Unity. The source includes the original music and audio effects.
+## How to use (English)
 
-## Asset credits
+1. Clone the repository and open it in **Unity Hub** with **Unity 6000.6.7f1**. Open `Assets/Scenes/FishSeaLive.unity`, then click **Play**.
+2. For a Windows build, choose **FISH SEA LIVE → 2 - Build Windows Player**. Once the build finishes, run `PLAY_GAME.bat`.
+3. Install **Node.js 22 or later** and run `OPEN_HOST_PANEL.bat`. Use **Send test** to spawn a fish, **Fish size** and **Camera zoom** to frame the scene, and **Reset view** to restore both to 100%.
+4. For YouTube LIVE, connect your broadcaster account in **Streamer.bot**, enable its WebSocket server at `127.0.0.1:8080`, and monitor the broadcast. In OBS, use **Game Capture** for `FishSeaLive.exe`.
 
-**blue powder tang** by [Major (majorgalah)](https://sketchfab.com/majorgalah) is included under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The asset is retained as supplied and normalized and animated at runtime. See the [original model](https://sketchfab.com/3d-models/blue-powder-tang-e5ce0c518ecf4631931d824b24b75e89) and [asset credits](Docs/ASSET_CREDITS_AND_LICENSES.md) for details.
+## பயன்படுத்துவது எப்படி (தமிழ்)
+
+1. இந்த repo-வை clone செய்து **Unity Hub**-ல் **Unity 6000.6.7f1** மூலம் திறக்கவும். `Assets/Scenes/FishSeaLive.unity` scene-ஐ திறந்து **Play** அழுத்தவும்.
+2. Windows build வேண்டுமெனில் **FISH SEA LIVE → 2 - Build Windows Player** தேர்வு செய்யவும். Build முடிந்ததும் `PLAY_GAME.bat` இயக்கவும்.
+3. **Node.js 22 அல்லது அதற்கு மேல்** நிறுவி, `OPEN_HOST_PANEL.bat` இயக்கவும். **Send test** மூலம் மீனை உருவாக்கலாம். **Fish size**, **Camera zoom** மூலம் காட்சியை மாற்றலாம். **Reset view** இரண்டையும் 100% ஆக மாற்றும்.
+4. YouTube LIVE chat-க்கு **Streamer.bot**-ல் broadcaster account-ஐ இணைத்து, `127.0.0.1:8080` WebSocket server-ஐ இயக்கி உங்கள் live stream-ஐ monitor செய்யவும். OBS-ல் **Game Capture** மூலம் `FishSeaLive.exe`-ஐ தேர்வு செய்யவும்.
+
+## Credits
+
+The game code, host panel, original audio, and reference illustration were created for **rookdevstudio**. The public project uses built-in fallback models where optional licensed art is absent.
+
+**Blue powder tang** by [Major (majorgalah)](https://sketchfab.com/majorgalah) is included under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The supplied model is normalized and animated at runtime. [Original model](https://sketchfab.com/3d-models/blue-powder-tang-e5ce0c518ecf4631931d824b24b75e89) · [Asset credits](Docs/ASSET_CREDITS_AND_LICENSES.md) · [Technical overview](Docs/TECHNICAL_OVERVIEW.md)
