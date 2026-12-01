@@ -12,6 +12,7 @@ namespace FishSeaLive
         public string id;
         public string name;
         public int comments;
+        public int hostLevels;
         public int health;
         public bool hasPet;
         public bool eliminated;

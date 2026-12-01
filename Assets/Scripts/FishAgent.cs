@@ -14,7 +14,8 @@ namespace FishSeaLive
         public long LastCommentUnix { get; private set; }
         public int Health { get; private set; }
         public int Comments { get; private set; }
-        public int Level => 1 + Comments / 10;
+        private int hostLevels;
+        public int Level => 1 + Comments / 10 + hostLevels;
         public string DisplayName => IsWild ? "Wild fish" : viewerName;
         private float DisplayScale => growthScale*Game.FishViewScale;
         public float SwimMargin => .43f + DisplayScale*.79f;
@@ -52,6 +53,7 @@ namespace FishSeaLive
                 UserId = state.id;
                 viewerName = state.name;
                 Comments = state.comments;
+                hostLevels = Mathf.Clamp(state.hostLevels,0,100000);
                 Health = Mathf.Max(1,state.health);
                 LastCommentUnix = state.lastCommentUnix;
                 gold = state.comments >= 100;
@@ -152,6 +154,7 @@ namespace FishSeaLive
             viewerName = state.name;
             LastCommentUnix = state.lastCommentUnix;
             Comments = state.comments;
+            hostLevels = Mathf.Clamp(state.hostLevels,0,100000);
             Health = Mathf.Max(1,state.health);
             UpdateGrowth();
             if (!gold && Comments >= 100) TintGold();

@@ -121,14 +121,25 @@ namespace FishSeaLive
                     OnChat("test:"+evt.name.ToLowerInvariant(),evt.name,evt.message);
                     return "Test comment processed";
                 case "kingfisherAttack":
-                    if (paused) return "Resume the game to preview an attack";
+                    if (paused) return "Resume the game to start an attack";
                     foreach (KingfisherAgent bird in birds)
                     {
                         if (bird.IsHunting) continue;
+                        foreach (FishAgent target in active.Values)
+                            if (bird.TryHostAttack(target)) return "Kingfisher diving for "+target.DisplayName;
                         foreach (FishAgent target in wildlife)
-                            if (bird.TryPreviewAttack(target)) return "Kingfisher attack preview started";
+                            if (bird.TryHostAttack(target)) return "Kingfisher diving for a starter fish";
                     }
-                    return "Preview needs a free kingfisher and a starter fish";
+                    return "Attack needs a free kingfisher and an available fish";
+                case "levelUp":
+                    if (fish == null || !progress.TryGetValue(fish.UserId,out ViewerProgress state))
+                        return "Viewer fish has left";
+                    if (state.hostLevels >= 100000) return "Host level limit reached";
+                    state.hostLevels = Mathf.Max(0,state.hostLevels) + 1;
+                    fish.UpdateProgress(state);
+                    saveDirty = true;
+                    SaveProgress();
+                    return fish.DisplayName+" reached level "+fish.Level;
                 case "feed":
                     if (fish == null) return "Viewer fish has left";
                     fish.Eat();
