@@ -4,7 +4,11 @@
 
 A Unity livestream aquarium game with a separate browser host panel and YouTube chat integration through Streamer.bot.
 
-![Fish Sea Live aquarium and browser host controls, illustrated reference](Docs/fish-sea-live-reference.png)
+![Fish Sea Live gameplay with fish and kingfishers](Docs/fish-sea-live-gameplay.jpg)
+
+*Captured in Unity Play Mode with optional fish and kingfisher models. Created by rookdevstudio.*
+
+[Host panel reference illustration](Docs/fish-sea-live-reference.png)
 
 ## How to use (English)
 
@@ -25,3 +29,4 @@ A Unity livestream aquarium game with a separate browser host panel and YouTube 
 The game code, host panel, original audio, and reference illustration were created for **rookdevstudio**. The public project uses built-in fallback models where optional licensed art is absent.
 
 **Blue powder tang** by [Major (majorgalah)](https://sketchfab.com/majorgalah) is included under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The supplied model is normalized and animated at runtime. [Original model](https://sketchfab.com/3d-models/blue-powder-tang-e5ce0c518ecf4631931d824b24b75e89) · [Asset credits](Docs/ASSET_CREDITS_AND_LICENSES.md) · [Technical overview](Docs/TECHNICAL_OVERVIEW.md)
+
