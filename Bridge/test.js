@@ -74,6 +74,8 @@ async function checkDelivery() {
  assert.equal(accepted.data.sessionId,startup.sessionId);
  const next=(await request('GET','/events?game='+game+position)).data.events[0];
  assert.equal(next.command,'feed');
+ assert.equal((await request('POST','/command',{gameId:game,command:'levelUp',userId:'UC-4'})).status,202);
+ assert.equal(backlog.at(-1).command,'levelUp');
  assert.equal(next.targetGame,game);
  assert.equal((await request('GET','/events?game='+'2'.repeat(32))).data.events.length,0,
   'restart skips acknowledged chat and commands for the previous game');
@@ -90,7 +92,7 @@ async function checkDelivery() {
  assert.match(String(page.data),/Reconnect chat/);
  assert.match(String(page.data),/Camera zoom/);
  assert.match(String(page.data),/Viewer name and level size/);
- assert.match(String(page.data),/Preview kingfisher attack/);
+ assert.match(String(page.data),/Launch kingfisher attack/);
 }
 
 checkDelivery().then(()=>console.log('PASS: YouTube format, authentication, queued delivery, host panel and game-scoped actions.'),

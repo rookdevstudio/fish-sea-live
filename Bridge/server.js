@@ -153,7 +153,7 @@ const settings = {
  fights: [0,1], idleHunts: [0,1], idleSeconds: [30,3600],
  fightCooldown: [0,120], starterCount: [0,30], fishSize: [50,180], cameraZoom: [60,180], labelSize: [75,225]
 };
-const targetedCommands = new Set(['feed','fight','remove']);
+const targetedCommands = new Set(['feed','fight','remove','levelUp']);
 const allowedHosts = new Set([HOST+':'+PORT,'localhost:'+PORT]);
 const validGameId = id => typeof id === 'string' && /^[a-f0-9]{32}$/.test(id);
 let snapshot = null;
