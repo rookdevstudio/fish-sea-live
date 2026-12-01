@@ -69,7 +69,15 @@ thead { position: sticky; top: 0; background: var(--panel) }
 th { color: var(--muted); font-weight: 550 }
 th, td { padding: 8px 6px; border-bottom: 1px solid var(--line) }
 td:first-child { min-width: 95px; overflow-wrap: anywhere }
-.actions { display: flex; align-items: center; gap: 4px }
+.tank-actions { margin-top: 18px; padding: 14px; background: #142b37; border: 1px solid var(--line); border-radius: 11px }
+.tank-actions h3 { margin: 0 0 6px }
+.tank-actions p { color: var(--muted); font-size: 13px; line-height: 1.45; margin-bottom: 12px }
+.tank-actions .actions button { min-height: 37px; padding: 7px 11px }
+button.attack { background: var(--amber); color: #3b2414 }
+button.attack:hover:not(:disabled) { background: #ffe0ac }
+button.level-up { background: #234f48; color: var(--green); border-color: #397368 }
+button.level-up:hover:not(:disabled) { background: #2e675d }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px }
 .actions button { min-height: 29px; padding: 4px 6px; font-size: 12px }
 .empty { padding: 23px 6px; color: var(--muted); font-size: 14px }
 dialog { color: var(--text); width: min(440px, 92vw); padding: 21px }

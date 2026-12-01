@@ -71,8 +71,14 @@
             <button type="submit">Apply settings</button>
           </fieldset>
         </form>
-        <button id="kingfisherAttack" type="button" disabled>Preview kingfisher attack</button>
-        <button id="reset" type="button" class="subtle danger" disabled>Reset tank</button>
+        <section class="tank-actions" aria-labelledby="tank-actions-title">
+          <h3 id="tank-actions-title">Tank actions</h3>
+          <p>Kingfisher targets an available viewer fish first. A catch removes the fish from the tank.</p>
+          <div class="actions">
+            <button id="kingfisherAttack" type="button" class="attack" disabled>Launch kingfisher attack</button>
+            <button id="reset" type="button" class="subtle danger" disabled>Reset tank</button>
+          </div>
+        </section>
       </section>
       <section class="card" aria-labelledby="fish-heading">
         <div class="title"><h2 id="fish-heading">Viewer fish</h2><input id="filter" type="search" placeholder="Search viewers" aria-label="Search viewers"></div>

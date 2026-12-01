@@ -38,10 +38,10 @@ function renderRows() {
    for (let i=0; i<6; i++) row.insertCell();
    const actions = document.createElement('div');
    actions.className = 'actions';
-   for (const [command,label] of [['feed','Feed'],['fight','Fight'],['remove','Remove']]) {
+   for (const [command,label] of [['levelUp','Level +1'],['feed','Feed'],['fight','Fight'],['remove','Remove']]) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'subtle'+(command==='remove' ? ' danger' : '');
+    button.className = command==='levelUp' ? 'level-up' : 'subtle'+(command==='remove' ? ' danger' : '');
     button.textContent = label;
     button.dataset.command = command;
     button.setAttribute('aria-label',label+' '+viewer.name);
@@ -115,6 +115,7 @@ function update(status) {
  }
  for (const id of ['toggles','settingsFields','demoFields','pause','reset','kingfisherAttack']) byId(id).disabled=!canControl;
  byId('viewFields').disabled=!canControl || !Number.isInteger(game?.cameraZoomPercent);
+ byId('kingfisherAttack').disabled=!canControl || game.paused || game.birds===0 || (game.starters===0 && game.viewers.length===0);
  byId('labelSizePercent').disabled=!canControl || !Number.isInteger(game?.labelSizePercent);
  byId('pause').textContent=game?.paused ? 'Resume' : 'Pause';
  byId('starters').textContent=game?.starters ?? '–';
