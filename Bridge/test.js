@@ -77,7 +77,7 @@ async function checkDelivery() {
  assert.equal(next.targetGame,game);
  assert.equal((await request('GET','/events?game='+'2'.repeat(32))).data.events.length,0,
   'restart skips acknowledged chat and commands for the previous game');
- for (const [command,value] of [['fishSize',140],['cameraZoom',125],['resetView',undefined]]) {
+ for (const [command,value] of [['fishSize',140],['cameraZoom',125],['resetView',undefined],['kingfisherAttack',undefined],['labelSize',175]]) {
   const result=await request('POST','/command',{gameId:game,command,value});
   assert.equal(result.status,202);
   assert.equal(backlog.at(-1).command,command);
@@ -89,6 +89,8 @@ async function checkDelivery() {
  assert.equal(page.status,200);
  assert.match(String(page.data),/Reconnect chat/);
  assert.match(String(page.data),/Camera zoom/);
+ assert.match(String(page.data),/Viewer name and level size/);
+ assert.match(String(page.data),/Preview kingfisher attack/);
 }
 
 checkDelivery().then(()=>console.log('PASS: YouTube format, authentication, queued delivery, host panel and game-scoped actions.'),

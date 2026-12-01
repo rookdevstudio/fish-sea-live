@@ -151,7 +151,7 @@ const assets = new Map([
 const settings = {
  pause: [0,1], music: [0,1], effects: [0,1], chat: [0,1],
  fights: [0,1], idleHunts: [0,1], idleSeconds: [30,3600],
- fightCooldown: [0,120], starterCount: [0,30], fishSize: [50,180], cameraZoom: [60,180]
+ fightCooldown: [0,120], starterCount: [0,30], fishSize: [50,180], cameraZoom: [60,180], labelSize: [75,225]
 };
 const targetedCommands = new Set(['feed','fight','remove']);
 const allowedHosts = new Set([HOST+':'+PORT,'localhost:'+PORT]);
@@ -177,7 +177,7 @@ function hostCommand(data) {
   const message = norm(data.message);
   return name && message ? {command,name,message} : null;
  }
- return command === 'reset' || command === 'resetView' ? {command} : null;
+ return command === 'reset' || command === 'resetView' || command === 'kingfisherAttack' ? {command} : null;
 }
 
 const server=http.createServer(async(req,res)=>{
