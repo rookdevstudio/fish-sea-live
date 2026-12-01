@@ -17,7 +17,7 @@ namespace FishSeaLive
         public string gameId, bridgeSessionId, lastAction;
         public int lastHostSequence, starters, birds, starterLimit;
         public int liveComments, lastLiveChatSequence;
-        public int fishSizePercent, cameraZoomPercent;
+        public int fishSizePercent, cameraZoomPercent, labelSizePercent;
         public float idleSeconds, fightCooldown;
         public bool paused, chatEnabled, fightsEnabled, idleHuntsEnabled, musicMuted, effectsMuted;
         public HostFish[] viewers;
@@ -32,6 +32,7 @@ namespace FishSeaLive
         private int lastHostSequence, liveComments, lastLiveChatSequence;
         private int fishSizePercent = 100;
         internal float FishViewScale => fishSizePercent*.01f;
+        internal int LabelSizePercent { get; private set; } = 150;
         internal int CameraZoomPercent { get; private set; } = 100;
 
         internal void BeginBridgeSession(string session)
@@ -107,14 +108,27 @@ namespace FishSeaLive
                 case "cameraZoom":
                     CameraZoomPercent = Mathf.Clamp(Mathf.RoundToInt(evt.value),60,180);
                     return "Camera zoom set to "+CameraZoomPercent+"%";
+                case "labelSize":
+                    LabelSizePercent = Mathf.Clamp(Mathf.RoundToInt(evt.value),75,225);
+                    return "Label size set to "+LabelSizePercent+"%";
                 case "resetView":
                     SetFishSize(100);
                     CameraZoomPercent = 100;
-                    return "View reset to 100%";
+                    LabelSizePercent = 150;
+                    return "View reset to defaults";
                 case "demo":
                     if (string.IsNullOrWhiteSpace(evt.name)) return "Enter a test viewer name";
                     OnChat("test:"+evt.name.ToLowerInvariant(),evt.name,evt.message);
                     return "Test comment processed";
+                case "kingfisherAttack":
+                    if (paused) return "Resume the game to preview an attack";
+                    foreach (KingfisherAgent bird in birds)
+                    {
+                        if (bird.IsHunting) continue;
+                        foreach (FishAgent target in wildlife)
+                            if (bird.TryPreviewAttack(target)) return "Kingfisher attack preview started";
+                    }
+                    return "Preview needs a free kingfisher and a starter fish";
                 case "feed":
                     if (fish == null) return "Viewer fish has left";
                     fish.Eat();
@@ -180,7 +194,7 @@ namespace FishSeaLive
                 starters = wildlife.Count, birds = birds.Count, viewers = new HostFish[active.Count],
                 lastAction = lastAction, lastHostSequence = lastHostSequence,
                 liveComments = liveComments, lastLiveChatSequence = lastLiveChatSequence,
-                fishSizePercent = fishSizePercent, cameraZoomPercent = CameraZoomPercent
+                fishSizePercent = fishSizePercent, cameraZoomPercent = CameraZoomPercent, labelSizePercent = LabelSizePercent
             };
             int i = 0;
             foreach (FishAgent fish in active.Values)

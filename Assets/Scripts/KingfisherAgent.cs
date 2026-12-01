@@ -161,7 +161,19 @@ namespace FishSeaLive
             return u*u*u*start + 3f*u*u*t*guideA + 3f*u*t*t*guideB + t*t*t*end;
         }
 
-        private IEnumerator Dive(FishAgent fish)
+        internal bool TryPreviewAttack(FishAgent fish)
+        {
+            if (IsHunting || fish == null || fish.IsBusy || fish.IsEliminated) return false;
+            dive = StartCoroutine(Dive(fish,true));
+            return true;
+        }
+
+        private bool CanContinueDive(FishAgent fish, bool preview)
+        {
+            return preview ? fish != null && !fish.IsEliminated : game.CanBirdCatch(fish);
+        }
+
+        private IEnumerator Dive(FishAgent fish, bool preview = false)
         {
             prey = fish;
             prey.ReserveForBird(true);
@@ -177,7 +189,7 @@ namespace FishSeaLive
             fish.TurnTo(fishAtSurface-fishStart);
             wingEffort = 1.33f;
             float elapsed = 0;
-            while (elapsed < approach && game.CanBirdCatch(prey))
+            while (elapsed < approach && CanContinueDive(prey,preview))
             {
                 elapsed += Time.deltaTime;
                 float t = Mathf.Clamp01(elapsed/approach);
@@ -186,7 +198,7 @@ namespace FishSeaLive
                 yield return null;
             }
 
-            if (game.CanBirdCatch(prey))
+            if (CanContinueDive(prey,preview))
             {
                 start = transform.position;
                 Vector3 grab = fish.transform.position + new Vector3(-.28f*direction,.26f,-.45f);
@@ -194,16 +206,18 @@ namespace FishSeaLive
                 Vector3 diveEnd = grab - ahead*.26f + Vector3.up*.65f;
                 elapsed = 0;
                 wingEffort = .30f;
-                while (elapsed < .42f && game.CanBirdCatch(prey))
+                while (elapsed < .42f && CanContinueDive(prey,preview))
                 {
                     elapsed += Time.deltaTime;
                     float t = Mathf.Pow(Mathf.Clamp01(elapsed/.42f),1.2f);
                     transform.position = FlightCurve(start,diveStart,diveEnd,grab,t);
                     yield return null;
                 }
-                if (game.CanBirdCatch(prey))
+                if (CanContinueDive(prey,preview))
                 {
-                    game.BirdCaught(prey,new Vector3(grab.x,game.surfaceY,grab.z));
+                    Vector3 waterline = new Vector3(grab.x,game.surfaceY,grab.z);
+                    if (preview) game.DiveFeedback(waterline,prey.transform.position);
+                    else game.BirdCaught(prey,waterline);
                 }
             }
             ReleasePrey();

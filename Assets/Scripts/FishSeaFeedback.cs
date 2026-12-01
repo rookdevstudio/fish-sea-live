@@ -101,7 +101,7 @@ namespace FishSeaLive
             PlayEffect(fightSound,finalHit ? .58f : .41f,at);
         }
 
-        private void DiveFeedback(Vector3 waterline, Vector3 prey)
+        internal void DiveFeedback(Vector3 waterline, Vector3 prey)
         {
             Transform effect = BeginEffect("Kingfisher water splash",waterline,1.04f);
             Pulse(effect,3.05f,.17f,.64f,Foam);

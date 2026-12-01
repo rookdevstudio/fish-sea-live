@@ -324,8 +324,11 @@ namespace FishSeaLive
         private void PositionLabel()
         {
             if (labelRoot == null) return;
-            float above = Mathf.Min(.59f+DisplayScale*.31f,Game.surfaceY-.59f-transform.position.y);
-            float x = Mathf.Clamp(transform.position.x,Game.leftEdge+2.2f,Game.rightEdge-2.2f)-transform.position.x;
+            float scale = Game.LabelSizePercent*.01f;
+            labelRoot.localScale = Vector3.one*scale;
+            float above = Mathf.Min(.34f+DisplayScale*.31f+.25f*scale,Game.surfaceY-.59f-transform.position.y);
+            float padding = Mathf.Min(2.2f*scale,(Game.rightEdge-Game.leftEdge)*.5f);
+            float x = Mathf.Clamp(transform.position.x,Game.leftEdge+padding,Game.rightEdge-padding)-transform.position.x;
             labelRoot.localPosition = new Vector3(x,above,-1.66f);
         }
 
@@ -349,10 +352,11 @@ namespace FishSeaLive
             nameShadow.transform.localPosition = new Vector3(.018f,-.024f,.018f);
             nameLabel = ModelTools.CreateText("Viewer name",labelRoot,Color.white);
             statsLabel = ModelTools.CreateText("Viewer level and HP",labelRoot,new Color(.62f,.93f,.95f));
-            statsLabel.characterSize = .013f;
-            statsLabel.transform.localPosition = Vector3.down*.20f;
+            nameShadow.characterSize = nameLabel.characterSize = .026f;
+            statsLabel.characterSize = .020f;
+            statsLabel.transform.localPosition = Vector3.down*.30f;
             Transform back = LabelBar("Health track",labelRoot,new Color(.045f,.16f,.21f));
-            back.localPosition = new Vector3(0,-.33f,.07f);
+            back.localPosition = new Vector3(0,-.50f,.07f);
             back.localScale = new Vector3(.92f,.045f,1);
             healthFill = LabelBar("Health fill",back,new Color(.34f,.91f,.69f));
             RefreshLabel();
