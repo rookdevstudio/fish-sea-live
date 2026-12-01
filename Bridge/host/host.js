@@ -2,7 +2,7 @@
 const byId = id => document.getElementById(id);
 const toggles = [...document.querySelectorAll('[data-command]')];
 const numbers = {starterLimit:'starterCount', idleSeconds:'idleSeconds', fightCooldown:'fightCooldown'};
-const viewSettings = {fishSizePercent:'fishSize', cameraZoomPercent:'cameraZoom'};
+const viewSettings = {fishSizePercent:'fishSize', cameraZoomPercent:'cameraZoom', labelSizePercent:'labelSize'};
 const dirty = new Set();
 const viewEditing = new Set();
 const rows = new Map();
@@ -113,8 +113,9 @@ function update(status) {
   lastAction=game.lastAction;
   notice(lastAction);
  }
- for (const id of ['toggles','settingsFields','demoFields','pause','reset']) byId(id).disabled=!canControl;
+ for (const id of ['toggles','settingsFields','demoFields','pause','reset','kingfisherAttack']) byId(id).disabled=!canControl;
  byId('viewFields').disabled=!canControl || !Number.isInteger(game?.cameraZoomPercent);
+ byId('labelSizePercent').disabled=!canControl || !Number.isInteger(game?.labelSizePercent);
  byId('pause').textContent=game?.paused ? 'Resume' : 'Pause';
  byId('starters').textContent=game?.starters ?? '–';
  byId('count').textContent=game?.viewers.length ?? '–';
@@ -198,6 +199,7 @@ byId('settings').addEventListener('submit',async event=>{
   }
  } catch (error) { showFailure(error); }
 });
+byId('kingfisherAttack').addEventListener('click',()=>send('kingfisherAttack').catch(showFailure));
 byId('reset').addEventListener('click',()=>byId('resetDialog').showModal());
 byId('resetDialog').addEventListener('close',()=>{
  if (byId('resetDialog').returnValue==='reset') send('reset').catch(showFailure);

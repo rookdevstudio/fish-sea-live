@@ -49,6 +49,11 @@
             <output id="cameraZoomPercentValue" for="cameraZoomPercent">100%</output>
             <input id="cameraZoomPercent" type="range" min="60" max="180" value="100" step="5">
           </div>
+          <div class="view-range">
+            <label for="labelSizePercent">Viewer name and level size</label>
+            <output id="labelSizePercentValue" for="labelSizePercent">150%</output>
+            <input id="labelSizePercent" type="range" min="75" max="225" value="150" step="5" disabled>
+          </div>
           <button id="resetView" type="button" class="subtle">Reset view</button>
         </fieldset>
         <fieldset disabled id="toggles">
@@ -66,6 +71,7 @@
             <button type="submit">Apply settings</button>
           </fieldset>
         </form>
+        <button id="kingfisherAttack" type="button" disabled>Preview kingfisher attack</button>
         <button id="reset" type="button" class="subtle danger" disabled>Reset tank</button>
       </section>
       <section class="card" aria-labelledby="fish-heading">
@@ -98,4 +104,3 @@
   </dialog>
 </body>
 </html>
-
